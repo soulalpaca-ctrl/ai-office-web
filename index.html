@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF6F2" />
+  <title>AI 비서실 · 피클 + 메타 뮤즈</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 로그인 화면 -->
+  <section id="login-view" class="view">
+    <div class="login-wrap">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">AI 비서실</span>
+      </div>
+      <h1 class="login-title">피클과 메타 뮤즈가<br />한 화면에서 회의합니다</h1>
+      <p class="login-sub">4·6·8턴 회의를 지시하면 두 AI가 번갈아 답하고, 결정은 사람이 합니다.</p>
+      <div id="gsi-button" class="gsi-slot"></div>
+      <form id="passphrase-form" class="pass-form hidden" autocomplete="off">
+        <label class="pass-label" for="passphrase-input">패스프레이즈</label>
+        <div class="pass-row">
+          <input
+            id="passphrase-input"
+            type="password"
+            name="passphrase"
+            placeholder="관리자 패스프레이즈"
+            autocomplete="current-password"
+            required
+          />
+          <button id="passphrase-submit" class="send-btn" type="submit">들어가기</button>
+        </div>
+        <p class="pass-hint">Google 로그인이 켜지면 이 입력창은 자동으로 사라지고 Google 버튼이 나옵니다.</p>
+      </form>
+      <p id="login-note" class="login-note" role="status"></p>
+      <div class="login-foot">
+        <span class="dot-live"></span> 세션은 이 탭에만 저장되고 24시간 뒤 만료됩니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- 앱 화면 -->
+  <section id="app-view" class="view hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-mark small" aria-hidden="true"></span>
+        <span class="topbar-title">AI 비서실</span>
+        <span id="conn-dot" class="conn" title="연결 상태" aria-label="연결 상태"></span>
+      </div>
+      <div class="topbar-right">
+        <span id="me-email" class="me-email"></span>
+        <button id="logout" class="ghost-btn" type="button">나가기</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div id="meeting-banner" class="meeting-banner hidden" aria-live="polite"></div>
+
+      <div id="feed" class="feed" aria-live="polite" aria-label="대화 피드"></div>
+
+      <div id="empty" class="empty hidden">
+        <p class="empty-title">아직 대화가 없어요</p>
+        <p class="empty-sub">아래 ＋ 를 눌러 회의 턴을 고르고, 첫 지시를 적어 주세요.</p>
+      </div>
+    </main>
+
+    <div id="pickle-reply" class="reply-bar hidden">
+      <div class="reply-head">
+        <span class="reply-who">피클 차례</span>
+        <span id="reply-topic" class="reply-topic"></span>
+      </div>
+      <div class="reply-row">
+        <textarea id="reply-input" rows="2" maxlength="600" placeholder="피클로서 답할 내용을 적어 주세요"></textarea>
+        <button id="reply-send" class="send-btn" type="button">보내기</button>
+      </div>
+    </div>
+
+    <footer class="composer">
+      <div id="compose-panel" class="compose-panel hidden">
+        <div id="compose-step1" class="compose-step">
+          <p class="step-label">1 · 회의 턴을 고르세요</p>
+          <div class="turn-grid" id="turn-grid"></div>
+          <div class="agent-row">
+            <span class="agent-label">말하는 이</span>
+            <div class="agent-toggle" id="agent-toggle">
+              <button type="button" class="agent-chip active" data-agent="muse">메타 뮤즈</button>
+              <button type="button" class="agent-chip" data-agent="pickle">피클</button>
+            </div>
+          </div>
+          <p class="step-hint">1턴은 단발 질문, 2턴 이상은 두 AI가 번갈아 답하는 회의예요.</p>
+        </div>
+        <div id="compose-step2" class="compose-step hidden">
+          <p class="step-label">2 · 지시를 적으세요 <span class="step-badge" id="turn-badge-small"></span></p>
+          <textarea id="compose-input" rows="3" maxlength="280" placeholder="예) 신규 단백질바 몽골 진출 전략을 4턴 회의로 정리해 줘"></textarea>
+          <div class="compose-foot">
+            <span class="counter"><span id="char-count">0</span>/280</span>
+            <div class="compose-actions">
+              <button id="compose-back" class="ghost-btn" type="button">뒤로</button>
+              <button id="compose-send" class="send-btn" type="button">전달</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button id="compose-open" class="fab" type="button" aria-label="새 지시 쓰기">＋<span>새 지시</span></button>
+    </footer>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="app.js"></script>
+</body>
+</html>
