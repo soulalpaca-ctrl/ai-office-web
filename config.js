@@ -9,6 +9,6 @@
  * 비밀값(RELAY_SHARED_KEY, ACCESS_PASSPHRASE)은 절대 여기에 넣지 않습니다. 이 파일은 공개됩니다.
  */
 window.AI_OFFICE_CONFIG = {
-  RELAY_URL: "",
+  RELAY_URL: "https://ai-office-relay-3riu.onrender.com",
   GOOGLE_CLIENT_ID: ""
 };
